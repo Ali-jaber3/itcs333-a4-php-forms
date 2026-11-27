@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/validate.php';
 
-// TODO: implement the form handling here.
+//  TODO: implement the form handling here.
 ?>
 <!DOCTYPE html>
 <html lang="en">
