@@ -13,6 +13,29 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/validate.php';
 
+
+
+// save form values
+$name = '';
+$email = '';
+$message = '';
+
+// for save if have eror
+$errors = [];
+
+
+// for save from XSS
+function escape(string $value): string
+{
+    return htmlspecialchars($value,ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+}
+
+
+
+
+
+
 //  TODO: implement the form handling here.
 ?>
 <!DOCTYPE html>
