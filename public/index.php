@@ -96,11 +96,33 @@ $success = $_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_
 <body>
   <h1>Contact Us</h1>
   <!-- TODO: render the form, inline errors, and repopulated values -->
+
+  <?php if ($success): ?>
+    <p>form was submitted successfully</p>
+  <?php endif; ?>
+
   <form method="post" action="index.php">
-    <label>Name <input type="text" name="name"></label><br>
-    <label>Email <input type="email" name="email"></label><br>
-    <label>Message <textarea name="message"></textarea></label><br>
+
+    <label>Name<input type="text" name="name" value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>"></label><br>
+
+    <?php if (isset($errors['name'])): ?>
+      <p><?= htmlspecialchars($errors['name'], ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
+
+    <label>Email<input type="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"> </label><br>
+
+    <?php if (isset($errors['email'])): ?>
+      <p><?= htmlspecialchars($errors['email'], ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
+
+    <label>Message<textarea name="message"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></textarea></label><br>
+
+    <?php if (isset($errors['message'])): ?>
+      <p><?= htmlspecialchars($errors['message'], ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
+
     <button type="submit">Send</button>
+
   </form>
 </body>
 </html>
