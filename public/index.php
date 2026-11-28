@@ -32,7 +32,56 @@ function escape(string $value): string
 }
 
 
+// Process form submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // get submitted values safely
+    //isset for chace is have data
+    $name = isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : '';
+
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+
+    $message = isset($_POST['message']) && is_string($_POST['message']) ? trim($_POST['message']) : '';
+
+    // Validate name
+    if (!validate_required($name)) 
+        {
+        $errors['name'] = 'Name is required.';  
+        }
+        
+        elseif (!validate_length($name, 2, 60))
+         {
+        $errors['name'] = 'Name must be between 2 and 60 characters.';
+          }
+
+
+    // Validate email
+    if (!validate_email($email)) 
+      {
+        $errors['email'] = 'Please enter a valid email address.';
+      }
+
+    // Validate message
+    if (!validate_required($message)) 
+      {
+        $errors['message'] = 'Message is required.';
+      }
+    elseif (!validate_length($message, 10, 1000)) 
+      {
+        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+      }
+
+    // Redirect if all fields are valid
+    if (empty($errors)) 
+      {
+        header('Location: index.php?success=1', true, 303);
+        exit;
+      }
+}
+
+
+// Check success state after اعادة التوجيه
+$success = $_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_GET['success'] === '1';
 
 
 
