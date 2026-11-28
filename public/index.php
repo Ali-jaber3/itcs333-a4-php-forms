@@ -24,13 +24,6 @@ $message = '';
 $errors = [];
 
 
-// for save from XSS
-function escape(string $value): string
-{
-    return htmlspecialchars($value,ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-
-}
-
 
 // Process form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -85,7 +78,6 @@ $success = $_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_
 
 
 
-//  TODO: implement the form handling here.
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -95,7 +87,6 @@ $success = $_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['success']) && $_
 </head>
 <body>
   <h1>Contact Us</h1>
-  <!-- TODO: render the form, inline errors, and repopulated values -->
 
   <?php if ($success): ?>
     <p>form was submitted successfully</p>
