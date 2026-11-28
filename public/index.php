@@ -44,14 +44,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         elseif (!validate_length($name, 2, 60))
          {
-        $errors['name'] = 'Name must be between 2 and 60 characters.';
+        $errors['name'] = 'Invalid name: must be between 2 and 60 characters.';
           }
 
 
     // Validate email
     if (!validate_email($email)) 
       {
-        $errors['email'] = 'Please enter a valid email address.';
+        $errors['email'] = 'Invalid email address.';
       }
 
     // Validate message
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     elseif (!validate_length($message, 10, 1000)) 
       {
-        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+        $errors['message'] = 'Invalid message: must be between 10 and 1000 characters.';
       }
 
     // Redirect if all fields are valid
