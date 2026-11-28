@@ -10,18 +10,19 @@ function validate_required(string $v): bool
 {
     // TODO: return true when $v is not empty after trimming
     
-    return trim($v) !=='';
+    return trim($v) !==''; // if ok (whitout spase and noy =' ' emty )return true
 }
 
 function validate_email(string $v): bool
 {
     // TODO: return true when $v is a valid email address
-    return filter_var(trim($v), FILTER_VALIDATE_EMAIL) !== false;
+    return filter_var(trim($v), FILTER_VALIDATE_EMAIL) !== false; // if email ok return true
 
 }
 
 function validate_length(string $v, int $min, int $max): bool
 {
     // TODO: return true when mb_strlen($v) is within [$min, $max]
-    return false;
+    $length = mb_strlen($v);                        // count the length
+    return $length >= $min && $length <= $max;
 }
